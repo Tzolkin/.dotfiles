@@ -26,6 +26,7 @@ return {
       callback = function()
         pcall(vim.keymap.del, "n", "<leader>gf")
         pcall(vim.keymap.del, "n", "<leader>gl")
+        vim.keymap.set("n", "<leader>gl", "<cmd>LazyGit<cr>", { desc = "LazyGit" })
       end,
     })
   end,

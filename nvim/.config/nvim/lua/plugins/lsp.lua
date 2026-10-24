@@ -4,11 +4,12 @@ return {
     servers = {
       ruby_lsp = {
         mason = false,
-        cmd = { vim.fn.expand("~/.asdf/shims/ruby-lsp") },
+        cmd = { vim.fn.expand("~/.local/share/mise/shims/ruby-lsp") },
+        cmd_env = { PATH = vim.fn.expand("~/.local/share/mise/shims") .. ":" .. vim.env.PATH },
       },
       rubocop = {
         mason = false,
-        cmd = { vim.fn.expand("~/.asdf/shims/rubocop"), "--lsp" },
+        cmd = { vim.fn.expand("~/.local/share/mise/shims/rubocop"), "--lsp" },
       },
       --ts_ls = {
       --  mason = false,

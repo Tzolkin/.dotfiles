@@ -12,11 +12,19 @@ vim.g.clipboard = {
   paste = {
     -- ["+"] = 'pwsh.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
     -- ["*"] = 'pwsh.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
-    ["+"] = "powershell.exe Get-Clipboard",
-    ["*"] = "powershell.exe Get-Clipboard",
+    ["+"] = 'powershell.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+    ["*"] = 'powershell.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
   },
   cache_enabled = 0,
 }
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    if vim.v.event.operator == "p" or vim.v.event.operator == "P" then
+      vim.cmd([[keeppatterns %s/\r//e]])
+    end
+  end,
+})
 
 vim.opt.mouse = ""
 
@@ -25,3 +33,5 @@ vim.opt.spelllang = { "en_us" }
 -- Undercurl
 vim.cmd([[let &t_Cs = "\e[4:3m"]])
 vim.cmd([[let &t_Ce = "\e[4:0m"]])
+
+vim.opt.fileformat = "unix"
