@@ -1,0 +1,30 @@
+{
+  "collapseChangelog": true,
+  "quietStartup": true,
+  "theme": "omarchy-system",
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "cursor",
+  "defaultModel": "default",
+  "packages": [
+    "npm:pi-cursor-sdk",
+    "npm:pi-playwright"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.71"
+  },
+  "enabledModels": [
+    "cursor/default",
+    "cursor/composer-2.5:slow",
+    "cursor/grok-4.7@500k",
+    "cursor/claude-sonnet-5@1m",
+    "cursor/claude-opus-5@1m"
+  ],
+  "modelThinkingLevels": {
+    "llama-local/qwen3.8-27b": "low",
+    "cursor/default": "low",
+    "cursor/grok-4.7@500k": "medium",
+    "cursor/claude-sonnet-5@1m": "medium",
+    "cursor/claude-opus-5@1m": "high"
+  },
+  "defaultThinkingLevel": "low"
+}

@@ -28,3 +28,12 @@ keymap.set("n", "<C-w><down>", "<C-w>-")
 keymap.set("n", "<C-j>", function()
   vim.diagnostic.goto_next()
 end, opts)
+
+-- LazyGit (overrides LazyVim default Git Log)
+keymap.set("n", "<leader>gl", "<cmd>LazyGit<cr>", { desc = "LazyGit" })
+
+-- Local llama.cpp (CodeCompanion)
+keymap.set({ "n", "v" }, "<leader>aa", "<cmd>CodeCompanionChat Toggle<cr>", { desc = "AI Chat", noremap = true, silent = true })
+keymap.set({ "n", "v" }, "<leader>ac", "<cmd>CodeCompanionActions<cr>", { desc = "AI Actions", noremap = true, silent = true })
+keymap.set({ "n", "v" }, "<leader>ai", "<cmd>CodeCompanion<cr>", { desc = "AI Inline", noremap = true, silent = true })
+keymap.set("v", "<leader>ae", "<cmd>CodeCompanionChat Add<cr>", { desc = "AI Add to chat", noremap = true, silent = true })

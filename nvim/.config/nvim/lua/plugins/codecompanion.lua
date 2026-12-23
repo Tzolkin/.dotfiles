@@ -8,29 +8,36 @@ return {
     "nvim-treesitter/nvim-treesitter",
     "stevearc/dressing.nvim",
   },
-  -- The 'opts' table contains all the user-specific settings for the plugin.
   opts = {
-    -- This 'strategies' table sets the DEFAULT AI PROVIDER and MODEL
-    -- for different categories of actions within the plugin.
-    strategies = {
-      -- Configures the default model for running custom prompts.
-      cmd = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:7b",
+    adapters = {
+      http = {
+        llama_cpp = function()
+          return require("codecompanion.adapters").extend("openai_compatible", {
+            name = "llama_cpp",
+            formatted_name = "llama.cpp",
+            env = {
+              url = "http://127.0.0.1:8080",
+              api_key = "llama-cpp",
+              chat_url = "/v1/chat/completions",
+              models_endpoint = "/v1/models",
+            },
+            schema = {
+              model = {
+                default = "qwen3.8-27b",
+                choices = { "qwen3.8-27b" },
+              },
+            },
+            opts = {
+              vision = false,
+            },
+          })
+        end,
       },
-
-      -- Configures the model for the interactive chat window (:CompanionChat).
-      chat = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:7b",
-      },
-
-      -- Configures the model for any action that modifies code directly in your buffer
-      -- using the 'inline' strategy.
-      inline = {
-        adapter = "ollama",
-        model = "qwen2.5-coder:7b",
-      },
+    },
+    interactions = {
+      chat = { adapter = "llama_cpp" },
+      inline = { adapter = "llama_cpp" },
+      cmd = { adapter = "llama_cpp" },
     },
   },
 }

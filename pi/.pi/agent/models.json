@@ -1,0 +1,23 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "llama-local": {
+      "name": "llama.cpp local",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "llama-cpp",
+      "models": [
+        {
+          "id": "qwen3.8-27b",
+          "name": "Qwen3.8-27B local",
+          "reasoning": true,
+          "contextWindow": 65536,
+          "maxTokens": 8192,
+          "input": [
+            "text"
+          ]
+        }
+      ]
+    }
+  }
+}
